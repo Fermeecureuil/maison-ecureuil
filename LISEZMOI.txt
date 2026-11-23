@@ -1,0 +1,45 @@
+LA MAISON DE L'ÉCUREUIL – fichiers du site
+===========================================
+
+Contenu du dossier
+- index.html : tout le site (textes FR et EN, mise en page)
+- les photos (.jpg) et le logo (logo-noir.svg)
+
+Ne renommez pas ces fichiers et gardez-les tous ensemble au même endroit, sinon les photos ne s'afficheront plus.
+
+
+1. COMPLÉTER VOS INFORMATIONS (le plus simple)
+-----------------------------------------------
+Ouvrez index.html (sur GitHub : bouton crayon « Edit »).
+Allez tout en bas du fichier et cherchez « À compléter ». Remplissez entre les guillemets :
+
+  var CONTACT = { booking: "https://www.airbnb.fr/rooms/...", email: "vous@exemple.fr", phone: "06 12 34 56 78" };
+  var HORAIRES = { arrivee: "16 h", depart: "11 h" };
+  var AVIS = [
+    { texte: "Maison parfaite, très calme.", auteur: "Julie, mai 2026" },
+    { texte: "Superbe accueil !", auteur: "Tom, juin 2026" }
+  ];
+
+Attention : gardez les guillemets "", les virgules et les accolades { }.
+Si une case reste vide "", l'élément est simplement masqué.
+
+
+2. CHANGER UN TEXTE
+-------------------
+Chaque phrase existe en deux versions côte à côte :
+  <span lang="fr">Texte en français</span><span lang="en">Text in English</span>
+Modifiez seulement le texte entre > et <. Pensez à changer les deux langues.
+Astuce : Ctrl+F (ou Cmd+F sur Mac) pour retrouver une phrase.
+
+
+3. AJOUTER OU REMPLACER UNE PHOTO
+---------------------------------
+- Mettez la photo à côté de index.html (nom simple, sans espace ni accent : cuisine.jpg).
+- Pour remplacer une photo existante, donnez-lui exactement le même nom (ex. facade.jpg).
+- Taille conseillée : 1 500 px de large maximum, moins de 400 Ko.
+
+
+4. VÉRIFIER AVANT DE PUBLIER
+----------------------------
+Double-cliquez sur index.html : le site s'ouvre dans votre navigateur.
+Si quelque chose a disparu, c'est souvent un guillemet ou un < > effacé par erreur.
