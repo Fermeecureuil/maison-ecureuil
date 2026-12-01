@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La maison de l’écureuil</title>
+<meta name="description" content="Gîte à louer en entier à Longuyon, dans la ferme familiale de Froidcul : jusqu’à 6 personnes, garage, borne de recharge, poêle à pellets.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Structure inspirée des sites de gîtes qui marchent : menu court, bouton Réserver toujours visible,
+   histoire racontée par le lieu, environs, FAQ pratique. Charte : Fraunces / Nunito Sans, accent terracotta. */
+:root{
+  --paper:#FBFAF7; --paper2:#F4E4C6; --rose:#FFEBD2; --ink:#1C1512; --ink2:#4A3F37; --rule:#CFC3AE;
+  --terra:#C44A25; --cognac:#A8571C; --sage:#839482; --on-terra:#FBFAF7; --logo:#1C1512;
+  --display:'Fraunces',Georgia,serif; --body:'Nunito Sans',Calibri,system-ui,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1C1512;--paper2:#2A211C;--rose:#33261E;--ink:#F4E4C6;--ink2:#D8C7A8;--rule:#4A3F37;--terra:#E0663F;--cognac:#E08A3C;--sage:#9DB09B;--on-terra:#1C1512;--logo:#F4E4C6;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1C1512;--paper2:#2A211C;--rose:#33261E;--ink:#F4E4C6;--ink2:#D8C7A8;--rule:#4A3F37;--terra:#E0663F;--cognac:#E08A3C;--sage:#9DB09B;--on-terra:#1C1512;--logo:#F4E4C6;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+html[data-l="fr"] [lang="en"],html[data-l="en"] [lang="fr"]{display:none!important}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--terra)}
+.logo{display:inline-block;width:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:invert(.92) sepia(.25)}}
+:root[data-theme="dark"] .logo{filter:invert(.92) sepia(.25)}
+
+/* En-tête collant avec bouton Réserver toujours visible */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px;line-height:1.1}
+.brand .logo{height:40px}
+nav{display:flex;gap:18px;align-items:center;font-size:14px;font-weight:600}
+nav .links{display:flex;gap:20px}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color:var(--terra)}
+.lang{display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;font-size:12px;font-weight:700;letter-spacing:.08em}
+.lang button{all:unset;cursor:pointer;padding:5px 11px}
+html[data-l="fr"] .lang [data-set="fr"],html[data-l="en"] .lang [data-set="en"]{background:var(--ink);color:var(--paper)}
+.btn{display:inline-block;padding:13px 22px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:2px solid var(--terra);background:var(--terra);color:var(--on-terra);border-radius:4px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--terra)}
+.btn.sm{padding:8px 14px;font-size:12px}
+@media(max-width:1040px){nav .links{display:none}}
+nav .links{gap:16px}
+@media(max-width:420px){.brand span:last-child{display:none}}
+
+/* Accueil */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding:56px 0 40px}
+.hero h1{font-size:clamp(38px,6vw,64px);margin:14px 0 20px;color:var(--terra)}
+.hero p{max-width:36ch;font-size:19px;color:var(--ink2);margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0}
+.hero img{width:100%;aspect-ratio:4/3;object-position:center 65%;object-fit:cover;border-radius:4px;display:block}
+.hero figcaption{font-size:13px;color:var(--ink2);margin-top:10px;font-style:italic}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:32px;padding-top:32px}}
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--ink);margin-bottom:24px}
+.icons div{padding:18px 16px 18px 0;border-bottom:1px solid var(--rule)}
+.icons b{display:block;font-family:var(--display);font-size:26px;font-weight:600;color:var(--terra);line-height:1.1}
+.icons div>span{font-size:14px;color:var(--ink2)}
+
+/* Sections */
+section{padding:64px 0;border-top:1px solid var(--rule)}
+section h2{font-size:clamp(28px,4vw,40px);margin:8px 0 16px}
+.lead{max-width:62ch;color:var(--ink2);font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:36px}
+.card{background:var(--paper2);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card div{padding:18px 20px 22px}
+.card h3{font-size:21px;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:var(--ink2)}
+.plain{background:var(--rose)}
+.plain div{padding:26px 22px}
+.tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--cognac);margin-bottom:10px;display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:32px}
+@media(max-width:760px){.split{grid-template-columns:1fr;gap:28px}}
+.dots{list-style:none;padding:0;margin:0}
+.dots li{padding:11px 0;border-bottom:1px solid var(--rule);display:flex;gap:14px}
+.dots li::before{content:"";flex:none;width:8px;height:8px;margin-top:10px;background:var(--terra);border-radius:50%}
+
+/* Histoire */
+.story{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;margin-top:28px;align-items:start}
+@media(max-width:820px){.story{grid-template-columns:1fr;gap:24px}}
+.story blockquote{margin:0;font-family:var(--display);font-size:clamp(22px,2.6vw,28px);line-height:1.35;color:var(--terra);border-left:3px solid var(--terra);padding-left:20px}
+.story blockquote small{display:block;font-family:var(--body);font-size:14px;color:var(--ink2);margin-top:14px;letter-spacing:.04em}
+.story p{margin:0 0 16px;color:var(--ink2)}
+details.more summary{cursor:pointer;font-weight:700;color:var(--terra);list-style:none;margin-top:4px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" +"}
+details.more[open] summary::after{content:" −"}
+details.more[open] summary{margin-bottom:16px}
+
+/* Environs */
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:32px;border-top:1px solid var(--ink)}
+.places div{padding:20px 20px 20px 0;border-bottom:1px solid var(--rule)}
+.places h3{font-size:19px;margin-bottom:4px}
+.places p{margin:0;font-size:15px;color:var(--ink2)}
+.places em{font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--sage)}
+
+/* FAQ */
+.faq{margin-top:32px;border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:700;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--display);font-size:22px;color:var(--terra);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 18px;color:var(--ink2);max-width:66ch}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+.reviews figure{margin:0;background:var(--paper2);padding:22px;border-radius:4px}
+.reviews blockquote{margin:0 0 12px;font-family:var(--display);font-size:18px;line-height:1.4}
+.reviews figcaption{font-size:14px;color:var(--ink2)}
+
+/* Contact */
+.band{background:var(--terra);color:var(--on-terra);border:0;border-radius:6px;padding:56px clamp(20px,5vw,56px);margin-top:24px}
+.band .eyebrow{color:var(--on-terra);opacity:.85}
+.band .lead{color:var(--on-terra)}
+.band .btn{background:var(--on-terra);color:var(--terra);border-color:var(--on-terra)}
+.contact{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.contact .val{font-weight:700;font-size:18px;user-select:all}
+footer{padding:36px 0 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink2)}
+footer .logo{height:46px}
+/* Chambres */
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:36px}
+.rooms .card img{aspect-ratio:3/4}
+.rooms .beds{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--cognac);margin-bottom:6px}
+/* Galerie */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px}
+@media(max-width:640px){.gallery{grid-template-columns:repeat(2,1fr);gap:6px}}
+.gallery button{all:unset;cursor:zoom-in;display:block;border-radius:4px;overflow:hidden}
+.gallery button:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .3s}
+.gallery button:hover img{transform:scale(1.03)}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(20,14,11,.94);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 56px) 56px calc(env(safe-area-inset-bottom,0px) + 56px)}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.lightbox button{all:unset;cursor:pointer;position:absolute;color:#FBFAF7;font-size:30px;line-height:1;padding:12px 16px;font-family:var(--display)}
+.lb-close{top:calc(env(safe-area-inset-top,0px) + 8px);right:8px}.lb-prev{left:4px;top:50%;transform:translateY(-50%)}.lb-next{right:4px;top:50%;transform:translateY(-50%)}
+@media(max-width:600px){.lightbox{padding-left:8px;padding-right:8px}.lb-prev,.lb-next{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);transform:none}}
+/* Livret */
+.lock{background:var(--paper2);border-radius:6px;padding:32px clamp(20px,4vw,40px);margin-top:28px;max-width:560px}
+.lock form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.lock input{flex:1 1 200px;font:inherit;padding:11px 14px;border:1.5px solid var(--ink2);border-radius:4px;background:var(--paper);color:var(--ink)}
+.lock .err{color:var(--terra);font-weight:700;margin:12px 0 0;min-height:1.2em}
+.lv-nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.lv-nav a{padding:6px 14px;border:1.5px solid var(--terra);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}
+.lv-block{background:var(--paper2);border-left:4px solid var(--sage);border-radius:4px;padding:22px 24px;margin-top:18px}
+.lv-block.warm{border-left-color:var(--terra)}
+.lv-block h3{font-size:22px;margin-bottom:10px}.lv-block h4{font-family:var(--display);font-size:18px;margin:20px 0 6px}
+.lv-block p,.lv-block li{color:var(--ink2)}.lv-block ul,.lv-block ol{padding-left:1.3em}
+.lv-block figure{margin:14px 0 0;max-width:460px}.lv-block figure img{width:100%;border-radius:4px;display:block}
+.lv-block figcaption{font-size:13px;font-style:italic;color:var(--ink2);margin-top:6px}
+.lv-block table{border-collapse:collapse}.lv-block td{padding:6px 18px 6px 0;border-bottom:1px solid var(--rule)}
+.lv-code{font-family:var(--display);font-size:26px;letter-spacing:.12em;color:var(--terra)}
+.lv-pass{word-break:break-all}
+.lv-block .btn{margin:4px 0}
+.addr{font-weight:700}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gallery img{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#accueil"><img class="logo" src="logo-noir.svg" alt="Logo"><span>La maison<br>de l’écureuil</span></a>
+    <nav>
+      <span class="links">
+        <a href="#logement"><span lang="fr">Le logement</span><span lang="en">The house</span></a>
+        <a href="#chambres"><span lang="fr">Chambres</span><span lang="en">Bedrooms</span></a>
+        <a href="#galerie"><span lang="fr">Galerie</span><span lang="en">Gallery</span></a>
+        <a href="#histoire"><span lang="fr">Histoire</span><span lang="en">Story</span></a>
+        <a href="#environs"><span lang="fr">Environs</span><span lang="en">Area</span></a>
+        <a href="#infos"><span lang="fr">Infos</span><span lang="en">Info</span></a>
+        <a href="#livret"><span lang="fr">Livret</span><span lang="en">Guest book</span></a>
+      </span>
+      <div class="lang" role="group" aria-label="Langue / Language"><button data-set="fr" type="button">FR</button><button data-set="en" type="button">EN</button></div>
+      <a class="btn sm" href="#contact"><span lang="fr">Réserver</span><span lang="en">Book</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="accueil">
+  <div class="hero">
+    <div>
+      <div class="eyebrow"><span lang="fr">Gîte à Longuyon · Ferme de Froidcul</span><span lang="en">Holiday home in Longuyon · Ferme de Froidcul</span></div>
+      <h1>La maison de l’écureuil</h1>
+      <p><span lang="fr">Toute une maison rien que pour vous, aménagée dans notre ferme familiale, au-dessus de la vallée de la Chiers.</span><span lang="en">A whole house just for you, set in our family farm above the Chiers valley.</span></p>
+      <div class="btns">
+        <a class="btn" href="#contact"><span lang="fr">Réserver</span><span lang="en">Book a stay</span></a>
+        <a class="btn ghost" href="#logement"><span lang="fr">Découvrir la maison</span><span lang="en">See the house</span></a>
+      </div>
+    </div>
+    <figure>
+      <img src="salon.jpg" data-alt-fr="Le séjour avec canapé vert et cuisine ouverte" data-alt-en="Living room with green sofa and open kitchen" alt="Le séjour avec canapé vert et cuisine ouverte">
+      <figcaption><span lang="fr">Le séjour, sous les voûtes de la ferme</span><span lang="en">The living room, under the farm’s vaulted ceiling</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="icons">
+    <div><b><span lang="fr">Entier</span><span lang="en">Entire</span></b><span lang="fr">logement rien que pour vous</span><span lang="en">home, just for you</span></div>
+    <div><b>3</b><span lang="fr">chambres</span><span lang="en">bedrooms</span></div>
+    <div><b>6</b><span lang="fr">personnes maximum</span><span lang="en">guests maximum</span></div>
+    <div><b>Wi-Fi</b><span lang="fr">fibre, gratuit</span><span lang="en">fibre, free</span></div>
+    <div><b><span lang="fr">Borne</span><span lang="en">EV</span></b><span lang="fr">recharge voiture électrique</span><span lang="en">charging point</span></div>
+    
+  </div>
+
+  <section id="logement">
+    <div class="eyebrow"><span lang="fr">Le logement</span><span lang="en">The house</span></div>
+    <h2><span lang="fr">Toute la maison, rien que pour vous</span><span lang="en">The whole house, all to yourselves</span></h2>
+    <p class="lead"><span lang="fr">Vous louez le logement entier : pas de voisins de chambre, pas d’espaces partagés. Nous l’avons aménagé en 2026 dans la ferme familiale, en gardant son caractère et en y ajoutant le confort d’aujourd’hui. Il accueille jusqu’à six personnes, en famille ou entre amis.</span><span lang="en">You rent the entire home: no shared rooms, no shared spaces. We created it in 2026 inside the family farm, keeping its character and adding today’s comforts. It sleeps up to six, for families or friends.</span></p>
+
+    <div class="split">
+      <div>
+        <h3 style="font-size:22px;margin-bottom:10px"><span lang="fr">Pour un séjour agréable</span><span lang="en">For a pleasant stay</span></h3>
+        <ul class="dots">
+          <li><span lang="fr">Lits faits et serviettes fournies à l’arrivée</span><span lang="en">Beds made and towels provided on arrival</span></li>
+          <li><span lang="fr">Trois chambres : deux lits doubles et deux lits simples</span><span lang="en">Three bedrooms: two doubles and two singles</span></li>
+          <li><span lang="fr">Cuisine ouverte équipée pour six, bar et lave-vaisselle</span><span lang="en">Open kitchen equipped for six, breakfast bar and dishwasher</span></li>
+          <li><span lang="fr">Jardin avec table sous le grand arbre et transats</span><span lang="en">Garden with a table under the big tree and sun loungers</span></li>
+          <li><span lang="fr">Poêle à pellets pour les soirées fraîches</span><span lang="en">Pellet stove for cool evenings</span></li>
+          <li><span lang="fr">Télévision et enceinte Bluetooth</span><span lang="en">Television and Bluetooth speaker</span></li>
+          <li><span lang="fr">Wi-Fi fibre gratuit dans toute la maison</span><span lang="en">Free fibre Wi-Fi throughout</span></li>
+          <li><span lang="fr">Garage fermé, borne de recharge, rack pour cinq vélos</span><span lang="en">Closed garage, EV charger, rack for five bikes</span></li>
+          <li><span lang="fr">Arrivée autonome avec boîte à clés</span><span lang="en">Self check-in with a key box</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:10px"><span lang="fr">Idéal pour</span><span lang="en">Ideal for</span></h3>
+        <ul class="dots">
+          <li><span lang="fr">Une famille qui veut une maison à elle</span><span lang="en">A family who wants a house of their own</span></li>
+          <li><span lang="fr">Des cyclistes : les vélos dorment au garage</span><span lang="en">Cyclists: bikes sleep safely in the garage</span></li>
+          <li><span lang="fr">Les voyageurs en voiture électrique</span><span lang="en">Electric-car travellers</span></li>
+          <li><span lang="fr">Les amateurs d’histoire, de 1914 à la ligne Maginot</span><span lang="en">History lovers, from 1914 to the Maginot Line</span></li>
+          <li><span lang="fr">Une étape entre France, Belgique et Luxembourg</span><span lang="en">A stopover between France, Belgium and Luxembourg</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card"><img src="garage-ouvert.jpg" data-alt-fr="Le grand garage sous la charpente, ouvert sur la cour" data-alt-en="The large garage under the roof beams, open to the yard" alt=""><div><h3><span lang="fr">Le garage</span><span lang="en">The garage</span></h3><p><span lang="fr">Un grand garage couvert sous les vieilles poutres, pour la voiture et les vélos.</span><span lang="en">A large covered garage under the old beams, for your car and bikes.</span></p></div></article>
+      <article class="card"><img src="charger.jpg" data-alt-fr="Borne de recharge pour voiture électrique" data-alt-en="Electric car charging point" alt=""><div><h3><span lang="fr">Borne de recharge</span><span lang="en">EV charger</span></h3><p><span lang="fr">Rechargez votre voiture électrique pendant la nuit, directement au garage.</span><span lang="en">Charge your electric car overnight, right in the garage.</span></p></div></article>
+      <article class="card"><img src="bike.jpg" data-alt-fr="Rack à vélos dans le garage" data-alt-en="Bike rack in the garage" alt=""><div><h3><span lang="fr">Rack à vélos</span><span lang="en">Bike rack</span></h3><p><span lang="fr">Jusqu’à cinq vélos rangés à l’abri et en sécurité.</span><span lang="en">Up to five bikes stored safely under cover.</span></p></div></article>
+      <article class="card"><img src="stove.jpg" data-alt-fr="Poêle à pellets" data-alt-en="Pellet stove" alt=""><div><h3><span lang="fr">Poêle à pellets</span><span lang="en">Pellet stove</span></h3><p><span lang="fr">Une chaleur douce, qui s’allume d’un seul bouton.</span><span lang="en">Gentle warmth at the press of a single button.</span></p></div></article>
+      <article class="card"><img src="compost.jpg" data-alt-fr="Seau à compost dans la cuisine" data-alt-en="Compost bucket in the kitchen" alt=""><div><h3><span lang="fr">Tri et compost</span><span lang="en">Sorting and compost</span></h3><p><span lang="fr">Poubelles de tri dans la cuisine et composteur au jardin.</span><span lang="en">Sorting bins in the kitchen and a compost bin outside.</span></p></div></article>
+    </div>
+  </section>
+
+  <section id="chambres">
+    <div class="eyebrow"><span lang="fr">Les chambres</span><span lang="en">Bedrooms</span></div>
+    <h2><span lang="fr">Trois chambres pour six personnes</span><span lang="en">Three bedrooms for six guests</span></h2>
+    <p class="lead"><span lang="fr">Trois chambres calmes, chacune avec sa couleur. Les lits sont faits et les serviettes fournies à votre arrivée.</span><span lang="en">Three quiet bedrooms, each with its own colour. Beds are made and towels provided on arrival.</span></p>
+    <div class="rooms">
+      <article class="card"><img src="chambre-terracotta.jpg" loading="lazy" data-alt-fr="Chambre terracotta avec lit double et banc en bois" data-alt-en="Terracotta bedroom with double bed and wooden bench" alt=""><div><span class="beds"><span lang="fr">1 lit double</span><span lang="en">1 double bed</span></span><h3><span lang="fr">La chambre terracotta</span><span lang="en">The terracotta bedroom</span></h3><p><span lang="fr">Un mur couleur brique, un banc en bois flotté et la vue sur le jardin.</span><span lang="en">A brick-coloured wall, a driftwood bench and a view of the garden.</span></p></div></article>
+      <article class="card"><img src="chambre-verte.jpg" loading="lazy" data-alt-fr="Chambre verte avec lit double et fenêtre sur les arbres" data-alt-en="Green bedroom with double bed and window onto the trees" alt=""><div><span class="beds"><span lang="fr">1 lit double</span><span lang="en">1 double bed</span></span><h3><span lang="fr">La chambre verte</span><span lang="en">The green bedroom</span></h3><p><span lang="fr">Des tons de sauge et une grande fenêtre ouverte sur les arbres.</span><span lang="en">Sage tones and a large window looking onto the trees.</span></p></div></article>
+      <article class="card"><img src="chambre-lits.jpg" loading="lazy" data-alt-fr="Chambre avec deux lits simples et bureau" data-alt-en="Bedroom with two single beds and a desk" alt=""><div><span class="beds"><span lang="fr">2 lits simples</span><span lang="en">2 single beds</span></span><h3><span lang="fr">La chambre aux deux lits</span><span lang="en">The twin bedroom</span></h3><p><span lang="fr">Idéale pour des enfants ou des amis, avec un petit bureau.</span><span lang="en">Ideal for children or friends, with a small desk.</span></p></div></article>
+    </div>
+  </section>
+
+  <section id="galerie">
+    <div class="eyebrow"><span lang="fr">Galerie</span><span lang="en">Gallery</span></div>
+    <h2><span lang="fr">La maison en images</span><span lang="en">The house in pictures</span></h2>
+    <div class="gallery" id="gallery">
+      <button type="button" data-i="0"><img src="salon.jpg" loading="lazy" data-alt-fr="Le séjour et la cuisine ouverte" data-alt-en="The living room and open kitchen" alt="Le séjour et la cuisine ouverte"></button>
+      <button type="button" data-i="1"><img src="sejour.jpg" loading="lazy" data-alt-fr="Le séjour, la télé et le poêle" data-alt-en="Living room, TV and stove" alt="Le séjour, la télé et le poêle"></button>
+      <button type="button" data-i="2"><img src="cuisine.jpg" loading="lazy" data-alt-fr="La cuisine et son bar" data-alt-en="The kitchen and breakfast bar" alt="La cuisine et son bar"></button>
+      <button type="button" data-i="3"><img src="coin-salon.jpg" loading="lazy" data-alt-fr="Le coin salon" data-alt-en="The sitting area" alt="Le coin salon"></button>
+      <button type="button" data-i="4"><img src="chambre-terracotta.jpg" loading="lazy" data-alt-fr="La chambre terracotta" data-alt-en="The terracotta bedroom" alt="La chambre terracotta"></button>
+      <button type="button" data-i="5"><img src="chambre-verte.jpg" loading="lazy" data-alt-fr="La chambre verte" data-alt-en="The green bedroom" alt="La chambre verte"></button>
+      <button type="button" data-i="6"><img src="chambre-lits.jpg" loading="lazy" data-alt-fr="La chambre aux deux lits" data-alt-en="The twin bedroom" alt="La chambre aux deux lits"></button>
+      <button type="button" data-i="7"><img src="jardin.jpg" loading="lazy" data-alt-fr="Le jardin sous le grand arbre" data-alt-en="The garden under the big tree" alt="Le jardin sous le grand arbre"></button>
+      <button type="button" data-i="8"><img src="garage-ouvert.jpg" loading="lazy" data-alt-fr="Le grand garage" data-alt-en="The large garage" alt="Le grand garage"></button>
+    </div>
+  </section>
+
+  <section id="histoire">
+    <div class="eyebrow"><span lang="fr">Notre histoire</span><span lang="en">Our story</span></div>
+    <h2><span lang="fr">La Ferme de Froidcul, racontée par la famille</span><span lang="en">The Ferme de Froidcul, told by the family</span></h2>
+    <div class="story">
+      <blockquote>
+        <span lang="fr">« C’est la ferme de mon enfance. »</span><span lang="en">“This is the farm I grew up on.”</span>
+        <small><span lang="fr">La famille Saint-Antoine</span><span lang="en">The Saint-Antoine family</span></small>
+      </blockquote>
+      <div>
+        <div lang="fr">
+          <p>Sur les hauteurs de Longuyon, à quelques minutes à pied de la gare, la Ferme de Froidcul veille sur la vallée de la Chiers depuis des générations. Elle compte parmi les fermes historiques qui ont façonné la commune.</p>
+          <p>Ici, la famille Saint-Antoine a travaillé la terre au rythme des saisons : semer au printemps, moissonner l’été, passer l’hiver à l’étable. Les vaches laitières étaient au cœur de la ferme, avec la traite matin et soir.</p>
+          <details class="more"><summary>Lire la suite</summary>
+            <p>Sur ce plateau ouvert aux vents, le nom de Froidcul n’a rien d’une plaisanterie ! Il viendrait peut-être du latin <i>furcula</i>, la « petite fourche », c’est-à-dire l’endroit où se croisaient les chemins.</p>
+            <p>Aujourd’hui, nous avons choisi de transmettre cet héritage autrement. Nous avons aménagé un logement en 2026 dans la ferme familiale pour vous y accueillir. Nous avons voulu garder son caractère et son âme, tout en y ajoutant le confort d’aujourd’hui. Séjourner ici, c’est découvrir une ferme lorraine authentique, racontée par la famille qui l’a toujours connue.</p>
+            <p>Bienvenue chez nous, bienvenue à la Ferme de Froidcul.</p>
+          </details>
+        </div>
+        <div lang="en">
+          <p>On the heights of Longuyon, a few minutes’ walk from the station, the Ferme de Froidcul has watched over the Chiers valley for generations. It is one of the historic farms that shaped the town.</p>
+          <p>Here the Saint-Antoine family worked the land with the seasons: sowing in spring, harvesting in summer, long winter days in the cowshed. Dairy cows were the heart of the farm, milked morning and evening.</p>
+          <details class="more"><summary>Read more</summary>
+            <p>On this windswept plateau, the name Froidcul (“cold backside”) is no joke! It may come from the Latin <i>furcula</i>, the “little fork”: the place where paths crossed.</p>
+            <p>Today we have chosen to pass this heritage on in a new way. In 2026 we created a home inside the family farm to welcome you. We kept its character and soul while adding today’s comforts. Staying here means discovering an authentic Lorraine farm, told by the family who have always known it.</p>
+            <p>Welcome to our home, welcome to the Ferme de Froidcul.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="environs">
+    <div class="eyebrow"><span lang="fr">Les environs</span><span lang="en">The area</span></div>
+    <h2><span lang="fr">Autour de Longuyon</span><span lang="en">Around Longuyon</span></h2>
+    <p class="lead"><span lang="fr">Une ville de plus de 1 300 ans d’histoire, dont le nom vient d’un « long gué » sur la Chiers, au cœur d’une région de frontières.</span><span lang="en">A town with more than 1,300 years of history, named after a “long ford” over the Chiers, in the heart of border country.</span></p>
+    <div class="places">
+      <div><em><span lang="fr">À Longuyon</span><span lang="en">In Longuyon</span></em><h3><span lang="fr">Collégiale Sainte-Agathe</span><span lang="en">Sainte-Agathe collegiate church</span></h3><p><span lang="fr">Consacrée en 1287, classée monument historique.</span><span lang="en">Consecrated in 1287, a listed historic monument.</span></p></div>
+      <div><em><span lang="fr">À Longuyon</span><span lang="en">In Longuyon</span></em><h3><span lang="fr">Haut-fourneau du Dorlon</span><span lang="en">Dorlon blast furnace</span></h3><p><span lang="fr">Construit en 1692, témoin du passé sidérurgique de la région.</span><span lang="en">Built in 1692, a reminder of the region’s ironworking past.</span></p></div>
+      <div><em><span lang="fr">À Longuyon</span><span lang="en">In Longuyon</span></em><h3><span lang="fr">Le totem canadien</span><span lang="en">The Canadian totem pole</span></h3><p><span lang="fr">Laissé par les soldats canadiens de l’OTAN, présents de 1953 à 1967.</span><span lang="en">Left by Canadian NATO soldiers stationed here from 1953 to 1967.</span></p></div>
+      <div><em><span lang="fr">Tout près</span><span lang="en">Nearby</span></em><h3><span lang="fr">Ouvrage de Fermont</span><span lang="en">Fermont fort</span></h3><p><span lang="fr">Un fort de la ligne Maginot qui se visite, à deux pas de Longuyon.</span><span lang="en">A Maginot Line fort open to visitors, close to Longuyon.</span></p></div>
+      <div><em><span lang="fr">Dans la région</span><span lang="en">In the region</span></em><h3>Longwy</h3><p><span lang="fr">Sa ville fortifiée par Vauban, classée au patrimoine mondial de l’UNESCO, et ses émaux.</span><span lang="en">Its Vauban fortified town, a UNESCO World Heritage site, and its famous enamels.</span></p></div>
+      <div><em><span lang="fr">En excursion</span><span lang="en">Day trips</span></em><h3><span lang="fr">Verdun, Luxembourg, Belgique</span><span lang="en">Verdun, Luxembourg, Belgium</span></h3><p><span lang="fr">Les champs de bataille de Verdun, la ville de Luxembourg et la Gaume belge à portée de voiture.</span><span lang="en">Verdun’s battlefields, Luxembourg City and Belgium’s Gaume region within driving distance.</span></p></div>
+    </div>
+  </section>
+
+  <section id="infos">
+    <div class="eyebrow"><span lang="fr">Infos pratiques</span><span lang="en">Practical info</span></div>
+    <h2><span lang="fr">Questions fréquentes</span><span lang="en">Frequently asked questions</span></h2>
+    <div class="faq">
+      <details><summary><span lang="fr">À quelle heure puis-je arriver et partir ?</span><span lang="en">What are the check-in and check-out times?</span></summary>
+        <p><span lang="fr" id="timesFr"></span><span lang="en" id="timesEn"></span></p></details>
+      <details><summary><span lang="fr">Où se trouve la maison ?</span><span lang="en">Where is the house?</span></summary>
+        <p><span class="addr">Ferme de Froidcul, 54260 Longuyon</span><br><span lang="fr">Sur les hauteurs de Longuyon, à quelques minutes à pied de la gare.</span><span lang="en">On the heights of Longuyon, a few minutes’ walk from the station.</span> <a href="https://maps.app.goo.gl/ftVkBGmfDCoGqQHf8" target="_blank" rel="noopener"><span lang="fr">Voir sur Google Maps</span><span lang="en">View on Google Maps</span></a></p></details>
+      <details><summary><span lang="fr">Comment se passe l’arrivée ?</span><span lang="en">How does check-in work?</span></summary>
+        <p><span lang="fr">L’arrivée est autonome : une boîte à clés à code vous attend. Le code et l’itinéraire détaillé sont dans le livret d’accueil, dont le mot de passe vous est envoyé après votre réservation.</span><span lang="en">Check-in is self-service with a coded key box. The code and detailed directions are in the welcome booklet; its password is sent to you after you book.</span></p></details>
+      <details><summary><span lang="fr">Que faut-il faire avant de partir ?</span><span lang="en">What should we do before leaving?</span></summary>
+        <p><span lang="fr">Pas de ménage à faire. Il suffit de retirer les draps, de lancer le lave-vaisselle (pas de souci s’il reste de la vaisselle dedans), de vider les poubelles dans les bacs extérieurs et de remettre la clé dans la boîte.</span><span lang="en">No cleaning needed. Just strip the beds, start the dishwasher (it’s fine if dishes are still inside), empty the bins into the outdoor containers and put the key back in the box.</span></p></details>
+      <details><summary><span lang="fr">Le linge est-il fourni ?</span><span lang="en">Is linen provided?</span></summary>
+        <p><span lang="fr">Oui : les lits sont faits et les serviettes sont fournies.</span><span lang="en">Yes: beds are made and towels are provided.</span></p></details>
+      <details><summary><span lang="fr">Où se garer ? Peut-on recharger une voiture électrique ?</span><span lang="en">Where can we park? Can we charge an electric car?</span></summary>
+        <p><span lang="fr">La maison dispose d’un garage avec borne de recharge et d’un rack pour cinq vélos.</span><span lang="en">The house has a garage with an EV charging point and a rack for five bikes.</span></p></details>
+      <details><summary><span lang="fr">Peut-on venir en train ?</span><span lang="en">Can we come by train?</span></summary>
+        <p><span lang="fr">Oui, la gare de Longuyon est à quelques minutes à pied.</span><span lang="en">Yes, Longuyon station is a few minutes’ walk away.</span></p></details>
+      <details><summary><span lang="fr">Les animaux sont-ils acceptés ?</span><span lang="en">Are pets allowed?</span></summary>
+        <p><span lang="fr">Non, les animaux ne sont pas admis dans la maison ni sur la propriété.</span><span lang="en">No, pets are not allowed in the house or on the property.</span></p></details>
+      <details><summary><span lang="fr">Peut-on fumer ou organiser une fête ?</span><span lang="en">Can we smoke or hold a party?</span></summary>
+        <p><span lang="fr">La maison est non-fumeur ; on peut fumer dans le garage. Pas de fêtes ni d’événements, et calme de 22 h à 8 h. Six personnes au maximum.</span><span lang="en">The house is non-smoking; you may smoke in the garage. No parties or events, and quiet hours from 10 pm to 8 am. Six guests at most.</span></p></details>
+    </div>
+
+    <div id="reviewsBlock" hidden>
+      <h3 style="font-size:24px;margin-top:48px"><span lang="fr">Ils ont séjourné chez nous</span><span lang="en">What our guests say</span></h3>
+      <div class="reviews" id="reviews"></div>
+    </div>
+  </section>
+
+  <section id="livret">
+    <div class="eyebrow"><span lang="fr">Livret d’accueil</span><span lang="en">Welcome booklet</span></div>
+    <h2><span lang="fr">Réservé à nos voyageurs</span><span lang="en">For our guests only</span></h2>
+    <p class="lead"><span lang="fr">Accès, code de la boîte à clés, Wi-Fi, mode d’emploi de la maison : tout est dans le livret. Le mot de passe vous est envoyé après votre réservation.</span><span lang="en">Directions, key box code, Wi-Fi, how the house works: it’s all in the booklet. The password is sent to you once you have booked.</span></p>
+    <div class="lock" id="lock">
+      <label for="lvpw" style="font-weight:700"><span lang="fr">Mot de passe du livret</span><span lang="en">Booklet password</span></label>
+      <form id="lvform" autocomplete="off">
+        <input id="lvpw" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="btn" type="submit"><span lang="fr">Ouvrir</span><span lang="en">Open</span></button>
+      </form>
+      <p class="err" id="lverr" aria-live="polite"></p>
+    </div>
+    <div id="livretContent" hidden></div>
+  </section>
+
+  <section id="contact" class="band">
+    <div class="eyebrow"><span lang="fr">Réserver</span><span lang="en">Book</span></div>
+    <h2><span lang="fr">Envie de passer quelques jours chez l’écureuil ?</span><span lang="en">Fancy a few days with the squirrel?</span></h2>
+    <p class="lead"><span lang="fr">Consultez les disponibilités et réservez en ligne, ou écrivez-nous directement.</span><span lang="en">Check availability and book online, or write to us directly.</span></p>
+    <div class="contact" id="contactRow"></div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <img class="logo" src="logo-noir.svg" alt="">
+    <span>La maison de l’écureuil · <span class="addr">Ferme de Froidcul, 54260 Longuyon</span></span>
+    <a id="mapLink" href="https://maps.app.goo.gl/ftVkBGmfDCoGqQHf8" target="_blank" rel="noopener"><span lang="fr">Voir la ferme sur Google Maps</span><span lang="en">See the farm on Google Maps</span></a>
+  </footer>
+</div>
+
+
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <button class="lb-close" type="button" aria-label="Fermer / Close">×</button>
+  <button class="lb-prev" type="button" aria-label="Précédente / Previous">‹</button>
+  <img id="lbimg" alt="">
+  <button class="lb-next" type="button" aria-label="Suivante / Next">›</button>
+</div>
+<script type="application/json" id="livretData">{"salt": "P7lUa7zbNV6UjFvMkz40vw==", "iv": "99LRCCvJS4usSNTR", "iter": 310000, "ct": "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"}</script>
+<script>
+/* ===== À compléter : laissez vide pour masquer ou afficher le texte par défaut ===== */
+var CONTACT = { booking: "", email: "", phone: "" };   // booking = lien de l'annonce Airbnb
+var HORAIRES = { arrivee: "", depart: "" };           // ex. "16 h" et "11 h"
+var AVIS = [                                          // ex. { texte: "Maison parfaite…", auteur: "Julie, mai 2026" }
+];
+/* ================================================================================ */
+(function(){
+  var h=document.documentElement,l;
+  try{l=localStorage.getItem("l")}catch(e){}
+  if(l!=="fr"&&l!=="en")l="fr";
+  function set(v){h.setAttribute("data-l",v);h.lang=v;try{localStorage.setItem("l",v)}catch(e){}
+    document.querySelectorAll("img[data-alt-fr]").forEach(function(i){i.alt=i.getAttribute("data-alt-"+v)})}
+  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
+
+  var a=HORAIRES.arrivee,d=HORAIRES.depart;
+  document.getElementById("timesFr").textContent=(a&&d)?"Arrivée à partir de "+a+", départ avant "+d+". L’arrivée étant autonome, vous pouvez arriver plus tard sans nous prévenir.":"Les horaires d’arrivée et de départ vous sont précisés au moment de la réservation. L’arrivée étant autonome, vous pouvez arriver à l’heure qui vous convient après l’heure indiquée.";
+  document.getElementById("timesEn").textContent=(a&&d)?"Check-in from "+a+", check-out by "+d+". Check-in is self-service, so you can arrive later without letting us know.":"Check-in and check-out times are confirmed when you book. As check-in is self-service, you can arrive whenever suits you after the stated time.";
+
+  if(AVIS.length){var r=document.getElementById("reviews");
+    AVIS.forEach(function(x){var f=document.createElement("figure"),q=document.createElement("blockquote"),c=document.createElement("figcaption");q.textContent="« "+x.texte+" »";c.textContent=x.auteur||"";f.appendChild(q);f.appendChild(c);r.appendChild(f)});
+    document.getElementById("reviewsBlock").hidden=false}
+
+  var row=document.getElementById("contactRow"),n=0;
+  if(CONTACT.booking){var b=document.createElement("a");b.className="btn";b.href=CONTACT.booking;b.target="_blank";b.rel="noopener";b.innerHTML='<span lang="fr">Voir les disponibilités</span><span lang="en">Check availability</span>';row.appendChild(b);n++}
+  [CONTACT.email,CONTACT.phone].forEach(function(v){if(v){var s=document.createElement("span");s.className="val";s.textContent=v;row.appendChild(s);n++}});
+  if(!n)row.innerHTML='<span lang="fr">Coordonnées bientôt disponibles.</span><span lang="en">Contact details coming soon.</span>';
+  set(l);
+
+  // Galerie : agrandir une photo
+  var gbtn=[].slice.call(document.querySelectorAll("#gallery button")),lb=document.getElementById("lb"),lbi=document.getElementById("lbimg"),cur=0,last=null;
+  function show(i){cur=(i+gbtn.length)%gbtn.length;var im=gbtn[cur].querySelector("img");lbi.src=im.getAttribute("src");lbi.alt=im.alt}
+  function close(){lb.hidden=true;document.body.style.overflow="";if(last)last.focus()}
+  gbtn.forEach(function(b,i){b.addEventListener("click",function(){last=b;show(i);lb.hidden=false;document.body.style.overflow="hidden";lb.querySelector(".lb-close").focus()})});
+  lb.querySelector(".lb-close").addEventListener("click",close);
+  lb.querySelector(".lb-prev").addEventListener("click",function(){show(cur-1)});
+  lb.querySelector(".lb-next").addEventListener("click",function(){show(cur+1)});
+  lb.addEventListener("click",function(e){if(e.target===lb)close()});
+  document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+
+  // Livret : contenu chiffré, déchiffré dans le navigateur avec le mot de passe
+  var D=JSON.parse(document.getElementById("livretData").textContent);
+  function b64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+  function open(html){var c=document.getElementById("livretContent");c.innerHTML=html;c.hidden=false;document.getElementById("lock").hidden=true;
+    c.querySelectorAll("a[href^='#lv-']").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=document.getElementById(a.getAttribute("href").slice(1));if(t)t.scrollIntoView({behavior:"smooth"})})})}
+  async function unlock(pw){
+    var enc=new TextEncoder(),key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(D.salt),iterations:D.iter,hash:"SHA-256"},
+      await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},false,["decrypt"]);
+    var out=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(D.iv)},key,b64(D.ct));
+    return new TextDecoder().decode(out)}
+  document.getElementById("lvform").addEventListener("submit",function(e){e.preventDefault();
+    var pw=document.getElementById("lvpw").value.trim(),err=document.getElementById("lverr");
+    if(!window.crypto||!crypto.subtle){err.textContent=h.lang==="en"?"Your browser can’t open the booklet. Please try another browser.":"Votre navigateur ne peut pas ouvrir le livret. Essayez un autre navigateur.";return}
+    err.textContent="…";
+    unlock(pw).then(function(html){err.textContent="";try{sessionStorage.setItem("lvpw",pw)}catch(x){}open(html)})
+      .catch(function(){err.textContent=h.lang==="en"?"Wrong password.":"Mot de passe incorrect."})});
+  try{var s=sessionStorage.getItem("lvpw");if(s)unlock(s).then(open).catch(function(){})}catch(x){}
+})();
+</script>
+
+</body>
+</html>

@@ -43,3 +43,16 @@ Astuce : Ctrl+F (ou Cmd+F sur Mac) pour retrouver une phrase.
 ----------------------------
 Double-cliquez sur index.html : le site s'ouvre dans votre navigateur.
 Si quelque chose a disparu, c'est souvent un guillemet ou un < > effacé par erreur.
+
+
+5. LE LIVRET D'ACCUEIL (section « Livret »)
+-------------------------------------------
+Le contenu du livret est chiffré dans index.html : sans le mot de passe, personne ne peut le lire,
+même en regardant le code. Le mot de passe se donne aux voyageurs après leur réservation
+(par exemple dans le message Airbnb).
+
+Comme il est chiffré, le livret ne peut pas se modifier avec le crayon sur GitHub.
+Pour changer son contenu (code de la boîte à clés, horaires…) ou changer le mot de passe,
+demandez à Claude un nouveau index.html.
+
+Conseil : changez le mot de passe de temps en temps, par exemple chaque saison.
