@@ -110,11 +110,11 @@ html[data-l="fr"] .lang [data-set="fr"],html[data-l="en"] .lang [data-set="en"]{
 .story .body p{margin:0 0 16px;break-inside:avoid}
 .story .body p:first-child::first-letter{font-family:var(--display);font-size:3.2em;float:left;line-height:.9;margin:6px 8px 0 0;color:var(--terra)}
 .story .body em{font-family:var(--display);font-style:italic;font-size:1.12em;color:var(--terra)}
-.archives{display:grid;grid-template-columns:1fr 1.45fr;gap:clamp(16px,3vw,36px);align-items:end;margin:clamp(48px,6vw,80px) auto 0;max-width:980px}
+.archives{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:clamp(16px,3vw,36px);align-items:end;margin:clamp(48px,6vw,80px) auto 0;max-width:980px}
 .archives figure{margin:0}
 .archives img{width:100%;height:auto;box-shadow:0 1px 0 rgba(0,0,0,.06),0 18px 40px -22px rgba(60,30,10,.45);border:8px solid #FBF7EF}
 .archives figure:first-child{transform:rotate(-1.2deg)}
-.archives figure:last-child{transform:rotate(.8deg)}
+.archives figure:last-child{transform:rotate(-.8deg)}
 .archives figcaption{margin-top:12px;font-family:var(--display);font-style:italic;font-size:15px;color:var(--ink2);text-align:center}
 @media(max-width:640px){.archives{grid-template-columns:1fr}.archives figure{transform:none!important}}
 .welcome{margin:clamp(56px,7vw,90px) auto 0;max-width:24ch;text-align:center;font-family:var(--display);font-weight:300;font-style:italic;font-size:clamp(28px,3.6vw,46px);line-height:1.25;color:var(--terra)}
@@ -297,7 +297,7 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
     </div>
     <div class="text">
       <h2><span lang="fr">Le séjour</span><span lang="en">The living room</span></h2>
-      <p><span lang="fr">Sous les voûtes blanchies et les poutres de la ferme, un grand canapé, un fauteuil à bascule et un <b>poêle à pellets</b> pour les soirées fraîches. La <b>télévision</b> et une <b>enceinte Bluetooth</b> sont là pour les soirs de pluie.</span><span lang="en">Under the farm’s whitewashed vaults and beams: a large sofa, a rocking chair and a <b>pellet stove</b> for cool evenings. A <b>TV</b> and a <b>Bluetooth speaker</b> are there for rainy nights.</span></p>
+      <p><span lang="fr">Sous les voûtes blanchies et les poutres de la ferme, un grand canapé, un fauteuil à bascule et un <b>poêle à pellets</b> pour les soirées fraîches. La <b>télévision</b> et une <b>enceinte Bluetooth</b> sont là pour vos soirées détente.</span><span lang="en">Under the farm’s whitewashed vaults and beams: a large sofa, a rocking chair and a <b>pellet stove</b> for cool evenings. A <b>TV</b> and a <b>Bluetooth speaker</b> are there for relaxing evenings.</span></p>
     </div>
   </div>
 
@@ -318,16 +318,16 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
       <div class="slides">
         <img src="chambre-terracotta.jpg" loading="lazy" data-cap-fr="Chambre terracotta" data-cap-en="Terracotta bedroom" data-alt-fr="Chambre terracotta avec lit double et banc en bois" data-alt-en="Terracotta bedroom with double bed and wooden bench" alt="">
         <img src="chambre-verte.jpg" loading="lazy" data-cap-fr="Chambre verte" data-cap-en="Green bedroom" data-alt-fr="Chambre verte avec lit double et fenêtre sur les arbres" data-alt-en="Green bedroom with double bed and window onto the trees" alt="">
-        <img src="chambre-lits.jpg" loading="lazy" data-cap-fr="Chambre aux deux lits" data-cap-en="Twin bedroom" data-alt-fr="Chambre avec deux lits simples et bureau" data-alt-en="Bedroom with two single beds and a desk" alt="">
+        <img src="chambre-lits.jpg" loading="lazy" data-cap-fr="Chambre pastel" data-cap-en="Pastel bedroom" data-alt-fr="Chambre avec deux lits simples et bureau" data-alt-en="Bedroom with two single beds and a desk" alt="">
       </div>
     </div>
     <div class="text">
       <h2><span lang="fr">Les chambres</span><span lang="en">The bedrooms</span></h2>
-      <p><span lang="fr">Trois chambres calmes, chacune avec sa couleur et sa vue sur la verdure. Les <b>lits sont faits</b> et les <b>serviettes fournies</b> à votre arrivée.</span><span lang="en">Three quiet bedrooms, each with its own colour and a view of the greenery. <b>Beds are made</b> and <b>towels provided</b> when you arrive.</span></p>
+      <p><span lang="fr">Trois chambres calmes, avec armoire ou penderie dans chacune. Chaque chambre a sa couleur et sa vue sur la verdure. Les <b>lits sont faits</b> et les <b>serviettes fournies</b> à votre arrivée.</span><span lang="en">Three quiet bedrooms, each with a wardrobe or clothes rail, its own colour and a view of the greenery. <b>Beds are made</b> and <b>towels provided</b> when you arrive.</span></p>
       <ul class="beds">
         <li><span lang="fr">La chambre terracotta</span><span lang="en">Terracotta bedroom</span><span lang="fr">1 lit double</span><span lang="en">1 double bed</span></li>
         <li><span lang="fr">La chambre verte</span><span lang="en">Green bedroom</span><span lang="fr">1 lit double</span><span lang="en">1 double bed</span></li>
-        <li><span lang="fr">La chambre aux deux lits</span><span lang="en">Twin bedroom</span><span lang="fr">2 lits simples</span><span lang="en">2 single beds</span></li>
+        <li><span lang="fr">La chambre pastel</span><span lang="en">Pastel bedroom</span><span lang="fr">2 lits simples</span><span lang="en">2 single beds</span></li>
       </ul>
     </div>
   </div>
@@ -335,13 +335,14 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
   <div class="row rev">
     <div class="media" data-slider>
       <div class="slides">
-        <img src="jardin.jpg" loading="lazy" data-cap-fr="Le jardin" data-cap-en="Garden" data-alt-fr="Table en bois et transats sous le grand arbre du jardin" data-alt-en="Wooden table and sun loungers under the big garden tree" alt="">
-        <img src="parc.jpg" loading="lazy" data-cap-fr="Le parc" data-cap-en="The park" data-alt-fr="Le parc de la propriété, grande prairie bordée d’arbres" data-alt-en="The property’s park, a large meadow lined with trees" alt="">
+        <img src="jardin.jpg" loading="lazy" data-cap-fr="Le jardin" data-cap-en="Garden" data-alt-fr="Table en bois et transats sous le vieux noisetier" data-alt-en="Wooden table and sun loungers under the old hazel tree" alt="">
+        <img src="parc.jpg" loading="lazy" data-cap-fr="Le parc" data-cap-en="The park" data-alt-fr="Le parc de la propriété, prairie fleurie bordée d’arbres" data-alt-en="The property’s park, a large meadow lined with trees" alt="">
+        <img src="lavoir.jpg" loading="lazy" data-cap-fr="Le lavoir" data-cap-en="The wash house" data-alt-fr="Le lavoir en pierre dans le sous-bois fleuri d’ail des ours" data-alt-en="The stone wash house in woodland carpeted with wild garlic" alt="">
       </div>
     </div>
     <div class="text">
       <h2><span lang="fr">Le jardin</span><span lang="en">The garden</span></h2>
-      <p><span lang="fr">Une grande table sous le vieil arbre, des guirlandes lumineuses, des transats dans l’herbe. Une <b>cuisine d’été</b> avec plancha et réfrigérateur vous attend au garage, avec des boules de <b>pétanque</b> et un mölkky pour le terrain qui longe la grange. Au-delà, le <b>parc</b> de la propriété et un sentier balisé du Club Vosgien qui file droit dans la <b>forêt</b>.</span><span lang="en">A long table under the old tree, string lights, sun loungers in the grass. A <b>summer kitchen</b> with a plancha griddle and a fridge is waiting in the garage, with <b>pétanque</b> balls and a mölkky set for the court along the barn. Beyond lie the property’s <b>park</b> and a marked Club Vosgien footpath leading straight into the <b>forest</b>.</span></p>
+      <p><span lang="fr">Une grande table sous le vieux noisetier, des guirlandes lumineuses, un salon de jardin et des transats dans l’herbe. Côté jardin, tout est prévu pour prolonger les beaux jours : une <b>plancha</b>, un réfrigérateur et une cafetière sont à votre disposition, ainsi qu’un mölkky et des boules de <b>pétanque</b> pour le terrain qui longe la grange. Au-delà s’étend le <b>parc</b> de la propriété, et un sentier balisé du Club Vosgien file droit dans la <b>forêt</b>.</span><span lang="en">A long table under the old hazel tree, string lights, garden furniture and sun loungers in the grass. In the garden, everything is ready to make the most of sunny days: a <b>plancha</b> griddle, a fridge and a coffee maker are at your disposal, along with a mölkky set and <b>pétanque</b> balls for the court along the barn. Beyond lies the property’s <b>park</b>, and a marked Club Vosgien footpath leads straight into the <b>forest</b>.</span></p>
     </div>
   </div>
 
@@ -355,7 +356,7 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
     </div>
     <div class="text">
       <h2><span lang="fr">Le garage</span><span lang="en">The garage</span></h2>
-      <p><span lang="fr">L’ancienne grange abrite aujourd’hui votre voiture, avec une <b>borne de recharge</b> électrique, et un <b>rack pour cinq vélos</b>. Une table de ferme et des fauteuils en font aussi un abri pour les jours de pluie.</span><span lang="en">The old barn now shelters your car, with an <b>electric charging point</b>, and a <b>rack for five bikes</b>. A farmhouse table and armchairs also make it a shelter on rainy days.</span></p>
+      <p><span lang="fr">L’ancienne grange abrite aujourd’hui vos voitures, avec une <b>borne de recharge</b> électrique, et un <b>rack pour cinq vélos</b>. Une table de ferme et des fauteuils en font aussi un abri pour les jours de pluie.</span><span lang="en">The old barn now shelters your cars, with an <b>electric charging point</b>, and a <b>rack for five bikes</b>. A farmhouse table and armchairs also make it a shelter on rainy days.</span></p>
     </div>
   </div>
 
@@ -364,17 +365,16 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
     <span class="kicker"><span lang="fr">Notre histoire</span><span lang="en">Our story</span></span>
     <h2>La Ferme de Froidcul</h2>
     <div class="body" lang="fr">
-      <p>Sur les hauteurs de Longuyon, à 30 minutes à pied de la gare, la Ferme de Froidcul veille sur la vallée de la Chiers depuis des générations. Elle compte parmi les fermes historiques qui ont façonné la commune.</p>
-      <p><em>C’est la ferme de mon enfance.</em> Ici, la famille Saint-Antoine a travaillé la terre au rythme des saisons. Au printemps, il fallait semer. L’été était le temps des moissons de céréales, et l’hiver celui des longues journées à l’étable. Les vaches laitières étaient au cœur de la ferme : la traite matin et soir, le lait, les veaux à soigner, les bêtes à rentrer avant le froid.</p>
+      <p>Sur les hauteurs de Longuyon, la Ferme de Froidcul veille sur la vallée de la Chiers depuis quatre générations. Elle compte parmi les fermes historiques qui ont façonné la commune.</p>
+      <p><em>C’est la ferme de mon enfance.</em> Ici, la famille Saint-Antoine a travaillé la terre au rythme des saisons. Au printemps, il fallait semer. L’été était le temps des moissons de céréales, et l’hiver celui des longues journées à l’étable.</p>
       <p>Aujourd’hui, nous avons choisi de transmettre cet héritage autrement. Nous avons aménagé un logement en 2026 dans la ferme familiale pour vous y accueillir. Nous avons voulu garder son caractère et son âme, tout en y ajoutant le confort d’aujourd’hui. Séjourner ici, c’est découvrir une ferme lorraine authentique, racontée par la famille qui l’a toujours connue.</p>
     </div>
     <div class="body" lang="en">
-      <p>On the heights of Longuyon, a 30-minute walk from the station, the Ferme de Froidcul has watched over the Chiers valley for generations. It is one of the historic farms that shaped the town.</p>
-      <p><em>This is the farm I grew up on.</em> Here the Saint-Antoine family worked the land with the seasons. Spring was for sowing. Summer was the time of the grain harvest, and winter the season of long days in the cowshed. Dairy cows were the heart of the farm: milking morning and evening, the milk, the calves to care for, the herd to bring in before the cold.</p>
+      <p>On the heights of Longuyon, the Ferme de Froidcul has watched over the Chiers valley for four generations. It is one of the historic farms that shaped the town.</p>
+      <p><em>This is the farm I grew up on.</em> Here the Saint-Antoine family worked the land with the seasons. Spring was for sowing. Summer was the time of the grain harvest, and winter the season of long days in the cowshed.</p>
       <p>Today we have chosen to pass this heritage on in a new way. In 2026 we created a home inside the family farm to welcome you. We wanted to keep its character and soul while adding today’s comforts. Staying here means discovering an authentic Lorraine farm, told by the family who have always known it.</p>
     </div>
     <div class="archives">
-      <figure><img src="histoire-moisson.jpg" loading="lazy" data-alt-fr="Photo ancienne : un homme assis sur une moissonneuse dans un champ de blé" data-alt-en="Old photo: a man sitting on a harvester in a wheat field" alt=""><figcaption><span lang="fr">Le temps des moissons</span><span lang="en">Harvest time</span></figcaption></figure>
       <figure><img src="histoire-ferme.jpg" loading="lazy" data-alt-fr="Photo ancienne de la cour de la ferme, avec le grand arbre, la grange et les massifs de fleurs" data-alt-en="Old photo of the farmyard, with the big tree, the barn and flower beds" alt=""><figcaption><span lang="fr">La cour de la ferme, autrefois</span><span lang="en">The farmyard, years ago</span></figcaption></figure>
     </div>
     <p class="welcome"><span lang="fr">Bienvenue chez nous, bienvenue à la Ferme de Froidcul.</span><span lang="en">Welcome to our home, welcome to the Ferme de Froidcul.</span></p>
@@ -399,12 +399,12 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
     <div class="gallery" id="gallery">
       <button type="button"><img src="salon.jpg" loading="lazy" data-alt-fr="Le séjour et la cuisine ouverte" data-alt-en="The living room and open kitchen" alt=""></button>
       <button type="button"><img src="chambre-terracotta.jpg" loading="lazy" data-alt-fr="La chambre terracotta" data-alt-en="The terracotta bedroom" alt=""></button>
-      <button type="button"><img src="jardin.jpg" loading="lazy" data-alt-fr="Le jardin sous le grand arbre" data-alt-en="The garden under the big tree" alt=""></button>
+      <button type="button"><img src="jardin.jpg" loading="lazy" data-alt-fr="Le jardin sous le vieux noisetier" data-alt-en="The garden under the old hazel tree" alt=""></button>
       <button type="button"><img src="cuisine.jpg" loading="lazy" data-alt-fr="La cuisine et son bar" data-alt-en="The kitchen and breakfast bar" alt=""></button>
       <button type="button"><img src="chambre-verte.jpg" loading="lazy" data-alt-fr="La chambre verte" data-alt-en="The green bedroom" alt=""></button>
       <button type="button"><img src="sejour.jpg" loading="lazy" data-alt-fr="Le séjour, la télé et le poêle" data-alt-en="Living room, TV and stove" alt=""></button>
       <button type="button"><img src="coin-salon.jpg" loading="lazy" data-alt-fr="Le coin salon" data-alt-en="The sitting area" alt=""></button>
-      <button type="button"><img src="chambre-lits.jpg" loading="lazy" data-alt-fr="La chambre aux deux lits" data-alt-en="The twin bedroom" alt=""></button>
+      <button type="button"><img src="chambre-lits.jpg" loading="lazy" data-alt-fr="La chambre pastel" data-alt-en="The pastel bedroom" alt=""></button>
       <button type="button"><img src="garage-ouvert.jpg" loading="lazy" data-alt-fr="Le grand garage" data-alt-en="The large garage" alt=""></button>
     </div>
   </section>
@@ -413,15 +413,15 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
     <h2><span lang="fr">Bon à savoir</span><span lang="en">Good to know</span></h2>
     <div class="faq">
       <details><summary><span lang="fr">Où se trouve la maison ?</span><span lang="en">Where is the house?</span></summary>
-        <p><b>1 ferme de Froidcul, 54260 Longuyon</b><br><span lang="fr">Sur les hauteurs de Longuyon, à 30 minutes à pied de la gare.</span><span lang="en">On the heights of Longuyon, a 30-minute walk from the station.</span> <a href="https://maps.app.goo.gl/ftVkBGmfDCoGqQHf8" target="_blank" rel="noopener"><span lang="fr">Voir sur Google Maps</span><span lang="en">View on Google Maps</span></a></p></details>
+        <p><b>1 ferme de Froidcul, 54260 Longuyon</b><br><span lang="fr">Sur les hauteurs de Longuyon.</span><span lang="en">On the heights of Longuyon.</span> <a href="https://maps.app.goo.gl/ftVkBGmfDCoGqQHf8" target="_blank" rel="noopener"><span lang="fr">Voir sur Google Maps</span><span lang="en">View on Google Maps</span></a></p></details>
       <details><summary><span lang="fr">À quelle heure arriver et partir ?</span><span lang="en">Check-in and check-out times?</span></summary>
         <p><span lang="fr" id="timesFr"></span><span lang="en" id="timesEn"></span></p></details>
       <details><summary><span lang="fr">Comment se passe l’arrivée ?</span><span lang="en">How does check-in work?</span></summary>
-        <p><span lang="fr">L’arrivée est autonome, avec une boîte à clés à code. Le code vous est envoyé par message avant votre arrivée. L’itinéraire détaillé et le mode d’emploi de la maison sont dans le livret d’accueil, sur ce site : son code vous est envoyé après votre réservation.</span><span lang="en">Check-in is self-service with a coded key box. The code is sent to you by message before you arrive. Detailed directions and how the house works are in the welcome booklet on this website; its code is sent to you after you book.</span></p></details>
+        <p><span lang="fr">L’arrivée est autonome, avec une boîte à clés à code. Le code vous est envoyé par message avant votre arrivée. L’itinéraire détaillé et le mode d’emploi de la maison sont dans le livret d’accueil, sur ce site : son code vous est envoyé après votre réservation, ainsi qu’imprimé dans la maison.</span><span lang="en">Check-in is self-service with a coded key box. The code is sent to you by message before you arrive. Detailed directions and how the house works are in the welcome booklet on this website; its code is sent to you after you book, and is also printed in the house.</span></p></details>
       <details><summary><span lang="fr">Que faut-il faire avant de partir ?</span><span lang="en">What should we do before leaving?</span></summary>
         <p><span lang="fr">Pas de ménage à faire. Retirez les draps, lancez le lave-vaisselle, videz les poubelles dans les bacs extérieurs, descendez les volets et remettez la clé dans la boîte.</span><span lang="en">No cleaning needed. Strip the beds, start the dishwasher, empty the bins into the outdoor containers, lower the shutters and put the key back in the box.</span></p></details>
       <details><summary><span lang="fr">Peut-on venir en train ou en voiture électrique ?</span><span lang="en">Can we come by train or electric car?</span></summary>
-        <p><span lang="fr">Oui : la gare de Longuyon est à 30 minutes à pied, et le garage a une borne de recharge.</span><span lang="en">Yes: Longuyon station is a 30-minute walk away, and the garage has a charging point.</span></p></details>
+        <p><span lang="fr">Oui : Longuyon a une gare, et le garage a une borne de recharge.</span><span lang="en">Yes: Longuyon has a train station, and the garage has a charging point.</span></p></details>
       <details><summary><span lang="fr">Venez-vous avec un bébé ?</span><span lang="en">Travelling with a baby?</span></summary>
         <p><span lang="fr">Un lit bébé et une chaise haute sont disponibles sur demande : prévenez-nous avant votre arrivée.</span><span lang="en">A cot and a highchair are available on request: just let us know before you arrive.</span></p></details>
       <details><summary><span lang="fr">Animaux, tabac, fêtes ?</span><span lang="en">Pets, smoking, parties?</span></summary>
@@ -435,7 +435,7 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
 
   <section class="narrow" id="livret">
     <h2><span lang="fr">Livret d’accueil</span><span lang="en">Welcome booklet</span></h2>
-    <p class="lead"><span lang="fr">Accès, Wi-Fi, mode d’emploi de la maison et bonnes adresses. Réservé à nos voyageurs : le code vous est envoyé après votre réservation.</span><span lang="en">Directions, Wi-Fi, how the house works and local tips. For our guests only: the code is sent to you once you have booked.</span></p>
+    <p class="lead"><span lang="fr">Accès, Wi-Fi, mode d’emploi de la maison et bonnes adresses. Réservé à nos voyageurs : le code vous est envoyé après votre réservation, ainsi qu’imprimé dans la maison.</span><span lang="en">Directions, Wi-Fi, how the house works and local tips. For our guests only: the code is sent to you once you have booked, and is also printed in the house.</span></p>
     <div class="lock" id="lock">
       <label for="lvpw" class="kicker"><span lang="fr">Code d’accès</span><span lang="en">Access code</span></label>
       <form id="lvform" autocomplete="off">
@@ -449,7 +449,7 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
   <section class="book" id="reserver">
     <img src="sejour.jpg" loading="lazy" alt="">
     <h2><span lang="fr">Venez séjourner chez l’écureuil</span><span lang="en">Come and stay with the squirrel</span></h2>
-    <p><span lang="fr">Réservez sur Airbnb, ou envoyez-nous directement votre demande ci-dessous.</span><span lang="en">Book on Airbnb, or send us your request directly below.</span></p>
+    <p><span lang="fr">Réservez sur Airbnb et Booking, ou envoyez-nous directement votre demande ci-dessous.</span><span lang="en">Book on Airbnb and Booking.com, or send us your request directly below.</span></p>
     <div class="contact" id="contactRow"></div>
   </section>
 
@@ -461,7 +461,6 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
       <ul class="incl">
         <li><span lang="fr">Linge de lit et serviettes inclus, lits faits à l’arrivée</span><span lang="en">Bed linen and towels included, beds made on arrival</span></li>
         <li><span lang="fr">Wi-Fi, chauffage et parking au garage inclus</span><span lang="en">Wi-Fi, heating and garage parking included</span></li>
-        <li><span lang="fr">Produits de base fournis : sel, poivre, huile, café, thé</span><span lang="en">Basics provided: salt, pepper, oil, coffee, tea</span></li>
         <li><span lang="fr">Lit bébé et chaise haute sur demande</span><span lang="en">Cot and highchair on request</span></li>
         <li><span lang="fr">Arrivée autonome avec boîte à clés</span><span lang="en">Self check-in with a key box</span></li>
       </ul>
@@ -497,7 +496,7 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
       <p id="footContact"></p>
     </div>
   </div>
-  <div class="legal"><span lang="fr">Gîte de la famille Saint-Antoine · Longuyon, France</span><span lang="en">Holiday home of the Saint-Antoine family · Longuyon, France</span></div>
+  <div class="legal"><span lang="fr">Gîte de la maison de l’écureuil · Longuyon, France</span><span lang="en">La maison de l’écureuil holiday home · Longuyon, France</span></div>
 </footer>
 
 <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
@@ -507,11 +506,11 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
   <button class="lb-next" type="button" aria-label="Suivante / Next">›</button>
 </div>
 
-<script type="application/json" id="livretToken">{"salt": "NJtlwVXsPW+GUi+UkmagkQ==", "iv": "cP3mz+UJkqTJWS+E", "iter": 310000, "ct": "kLvY5Ivdy33pUpZ+ZB1RgZep9lQNBh1l"}</script>
+<script type="application/json" id="livretToken">{"salt": "yUB4/55Ua1YfrRq+xUrysg==", "iv": "ZduzRUs1O7zVP2N7", "iter": 310000, "ct": "phmEeFDOXY9/8byHm1xrKvb1o8pGj/6l"}</script>
 <script>
 /* ===== À compléter : laissez vide pour masquer ou afficher le texte par défaut ===== */
-var CONTACT = { booking: "", email: "", phone: "" };   // booking = lien de l'annonce Airbnb
-var HORAIRES = { arrivee: "15 h", depart: "11 h" };           // ex. "16 h" et "11 h"
+var CONTACT = { airbnb: "", booking: "", email: "", phone: "" };   // airbnb = lien de l'annonce Airbnb, booking = lien de l'annonce Booking.com
+var HORAIRES = { arrivee: "16 h", depart: "11 h" };           // ex. "16 h" et "11 h"
 var TARIFS = {                                        // en euros, chiffres seuls ; laissez "" pour masquer une ligne
   nuit: "",        // prix par nuit, ex. "120"
   weekend: "",     // prix par nuit le vendredi et le samedi, ex. "140" (sinon = prix par nuit)
@@ -542,13 +541,13 @@ var AVIS = [                                          // ex. { texte: "Maison pa
   // Textes horaires, avis, contact
   var a=HORAIRES.arrivee,d=HORAIRES.depart;
   function hEn(t){var x=/^(\d{1,2})\s*h\s*(\d{0,2})/.exec(t||"");if(!x)return t;var H=+x[1],M=x[2]||"";return (H%12||12)+(M?":"+M:"")+(H<12?" am":" pm")}
-  document.getElementById("timesFr").textContent=(a&&d)?"Arrivée à partir de "+a+", départ avant "+d+". L’horaire d’arrivée est flexible : prévenez-nous simplement de votre heure d’arrivée.":"Les horaires d’arrivée et de départ vous sont précisés au moment de la réservation.";
-  document.getElementById("timesEn").textContent=(a&&d)?"Check-in from "+hEn(a)+", check-out by "+hEn(d)+". Arrival time is flexible: just let us know when you expect to arrive.":"Check-in and check-out times are confirmed when you book.";
+  document.getElementById("timesFr").textContent=(a&&d)?"Arrivée à partir de "+a+", départ avant "+d+". L’horaire d’arrivée est flexible : appelez-nous pour en convenir.":"Les horaires d’arrivée et de départ vous sont précisés au moment de la réservation.";
+  document.getElementById("timesEn").textContent=(a&&d)?"Check-in from "+hEn(a)+", check-out by "+hEn(d)+". Arrival time is flexible: call us to arrange it.":"Check-in and check-out times are confirmed when you book.";
   if(AVIS.length){var r=document.getElementById("reviews");
     AVIS.forEach(function(x){var f=document.createElement("figure"),q=document.createElement("blockquote"),c=document.createElement("figcaption");q.textContent="« "+x.texte+" »";c.textContent=x.auteur||"";f.appendChild(q);f.appendChild(c);r.appendChild(f)});
     document.getElementById("reviewsBlock").hidden=false}
   var row=document.getElementById("contactRow"),fc=document.getElementById("footContact"),n=0;
-  if(CONTACT.booking){var b=document.createElement("a");b.className="btn";b.href=CONTACT.booking;b.target="_blank";b.rel="noopener";b.innerHTML='<span lang="fr">Voir les disponibilités</span><span lang="en">Check availability</span>';row.appendChild(b);n++}
+  [["airbnb","Airbnb"],["booking","Booking"]].forEach(function(p){var u=CONTACT[p[0]];if(u){var b=document.createElement("a");b.className="btn";b.href=u;b.target="_blank";b.rel="noopener";b.innerHTML='<span lang="fr">Réserver sur '+p[1]+'</span><span lang="en">Book on '+p[1]+'</span>';row.appendChild(b);n++}});
   [CONTACT.email,CONTACT.phone].forEach(function(v){if(v){var s=document.createElement("span");s.className="val";s.textContent=v;row.appendChild(s);n++;fc.appendChild(document.createTextNode(v));fc.appendChild(document.createElement("br"))}});
   var rb=document.createElement("a");rb.className="btn line";rb.href="#tarifs";rb.innerHTML='<span lang="fr">Faire une demande</span><span lang="en">Send a request</span>';row.appendChild(rb);
 
@@ -589,7 +588,7 @@ var AVIS = [                                          // ex. { texte: "Maison pa
   [fIn,fOut,fG].forEach(function(x){x.addEventListener("change",calc)});
   function buildSend(){send.innerHTML="";
     var b=document.createElement("button");b.type="submit";b.className="btn";b.innerHTML='<span lang="fr">Envoyer la demande</span><span lang="en">Send request</span>';send.appendChild(b);
-    if(CONTACT.booking){var a=document.createElement("a");a.className="btn line";a.href=CONTACT.booking;a.target="_blank";a.rel="noopener";a.innerHTML='<span lang="fr">Ou réserver sur Airbnb</span><span lang="en">Or book on Airbnb</span>';send.appendChild(a)}}
+    [["airbnb","Airbnb"],["booking","Booking"]].forEach(function(p){var u=CONTACT[p[0]];if(u){var a=document.createElement("a");a.className="btn line";a.href=u;a.target="_blank";a.rel="noopener";a.innerHTML='<span lang="fr">Ou réserver sur '+p[1]+'</span><span lang="en">Or book on '+p[1]+'</span>';send.appendChild(a)}})}
   buildSend();
   document.getElementById("reqForm").addEventListener("submit",function(e){e.preventDefault();
     var en=h.lang==="en",name=document.getElementById("rqName").value.trim(),ct=document.getElementById("rqContact").value.trim(),msg=document.getElementById("rqMsg").value.trim(),r=calc();

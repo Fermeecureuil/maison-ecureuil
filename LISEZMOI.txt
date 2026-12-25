@@ -3,8 +3,7 @@ LA MAISON DE L'ÉCUREUIL – fichiers du site
 
 Contenu du dossier
 - index.html : tout le site (textes FR et EN, mise en page)
-- livret.html : la page du livret d'accueil
-- livret.json : le contenu du livret (chiffré)
+- livret.html : la page du livret d'accueil (contenu chiffré)
 - les photos (.jpg) et le logo (logo-noir.svg)
 
 Ne renommez pas ces fichiers et gardez-les tous ensemble au même endroit, sinon les photos ne s'afficheront plus.
@@ -15,7 +14,7 @@ Ne renommez pas ces fichiers et gardez-les tous ensemble au même endroit, sinon
 Ouvrez index.html (sur GitHub : bouton crayon « Edit »).
 Allez tout en bas du fichier et cherchez « À compléter ». Remplissez entre les guillemets :
 
-  var CONTACT = { booking: "https://www.airbnb.fr/rooms/...", email: "vous@exemple.fr", phone: "06 12 34 56 78" };
+  var CONTACT = { airbnb: "https://www.airbnb.fr/rooms/...", booking: "https://www.booking.com/hotel/...", email: "vous@exemple.fr", phone: "06 12 34 56 78" };
   var HORAIRES = { arrivee: "16 h", depart: "11 h" };
   var TARIFS = {
     nuit: "120",      prix par nuit en euros (chiffres seuls)
@@ -62,11 +61,9 @@ Si quelque chose a disparu, c'est souvent un guillemet ou un < > effacé par err
 ----------------------
 Les voyageurs tapent le code dans la section « Livret » du site.
 Si le code est bon, le livret s'ouvre dans un nouvel onglet (livret.html) ; le site reste ouvert.
-Son contenu est dans livret.json, chiffré : sans le code, personne ne peut le lire.
-Gardez index.html, livret.html et livret.json ensemble sur GitHub.
+Son contenu est chiffré dans livret.html : sans le code, personne ne peut le lire.
+Gardez index.html et livret.html ensemble sur GitHub.
 
 Le livret ne se modifie pas avec le crayon sur GitHub.
 Pour changer son contenu ou son code, demandez à Claude de nouveaux fichiers.
 
-Attention : en double-cliquant sur les fichiers sur votre ordinateur, le livret ne s'ouvre pas
-(le navigateur bloque la lecture de livret.json). Il fonctionne une fois le site en ligne.
