@@ -475,6 +475,7 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
         <label><span lang="fr">Nom</span><span lang="en">Name</span><input type="text" id="rqName" autocomplete="name" required></label>
         <label class="wide"><span lang="fr">E-mail ou téléphone</span><span lang="en">Email or phone</span><input type="text" id="rqContact" autocomplete="email" required></label>
         <label class="wide"><span lang="fr">Message (facultatif)</span><span lang="en">Message (optional)</span><textarea id="rqMsg"></textarea></label>
+        <input type="checkbox" name="botcheck" id="rqHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <div class="estimate" id="rqEst" aria-live="polite"></div>
         <p class="formmsg" id="rqErr" aria-live="polite"></p>
         <div class="send" id="rqSend"></div>
@@ -510,6 +511,7 @@ footer{background:var(--terra);color:#FBF3E8;padding:64px var(--pad) calc(env(sa
 <script>
 /* ===== À compléter : laissez vide pour masquer ou afficher le texte par défaut ===== */
 var CONTACT = { airbnb: "", booking: "", email: "", phone: "" };   // airbnb = lien de l'annonce Airbnb, booking = lien de l'annonce Booking.com
+var FORMULAIRE = "ab84c032-fe1c-4c40-9a78-0a89c1415aeb";   // clé d'accès Web3Forms : les demandes de réservation arrivent alors directement par e-mail
 var HORAIRES = { arrivee: "16 h", depart: "11 h" };           // ex. "16 h" et "11 h"
 var TARIFS = {                                        // en euros, chiffres seuls ; laissez "" pour masquer une ligne
   nuit: "",        // prix par nuit, ex. "120"
@@ -590,15 +592,33 @@ var AVIS = [                                          // ex. { texte: "Maison pa
     var b=document.createElement("button");b.type="submit";b.className="btn";b.innerHTML='<span lang="fr">Envoyer la demande</span><span lang="en">Send request</span>';send.appendChild(b);
     [["airbnb","Airbnb"],["booking","Booking"]].forEach(function(p){var u=CONTACT[p[0]];if(u){var a=document.createElement("a");a.className="btn line";a.href=u;a.target="_blank";a.rel="noopener";a.innerHTML='<span lang="fr">Ou réserver sur '+p[1]+'</span><span lang="en">Or book on '+p[1]+'</span>';send.appendChild(a)}})}
   buildSend();
+  var formOff=false;
   document.getElementById("reqForm").addEventListener("submit",function(e){e.preventDefault();
     var en=h.lang==="en",name=document.getElementById("rqName").value.trim(),ct=document.getElementById("rqContact").value.trim(),msg=document.getElementById("rqMsg").value.trim(),r=calc();
-    ferr.textContent="";recap.hidden=true;
+    if(!formOff||!ferr.textContent)ferr.textContent="";recap.hidden=true;
     if(!r){ferr.textContent=en?"Please choose your arrival and departure dates.":"Choisissez vos dates d’arrivée et de départ.";return}
     if(!name||!ct){ferr.textContent=en?"Please give your name and an email or phone number.":"Indiquez votre nom et un e-mail ou un téléphone.";return}
     var body=(en?"Hello,\n\nI would like to book La maison de l’écureuil.\n\n":"Bonjour,\n\nJe souhaite réserver La maison de l’écureuil.\n\n")+
       (en?"Arrival: ":"Arrivée : ")+fmtD(fIn.value)+"\n"+(en?"Departure: ":"Départ : ")+fmtD(fOut.value)+" ("+r.n+(en?" nights":" nuits")+")\n"+
       (en?"Guests: ":"Voyageurs : ")+fG.value+"\n"+(en?"Name: ":"Nom : ")+name+"\n"+(en?"Contact: ":"Contact : ")+ct+"\n"+(msg?"\n"+msg+"\n":"");
     var subj=(en?"Booking request ":"Demande de réservation ")+fIn.value+" → "+fOut.value;
+    if(FORMULAIRE&&!formOff){
+      if(document.getElementById("rqHp").checked)return;
+      var btn=send.querySelector("button[type=submit]");if(btn){btn.disabled=true;btn.style.opacity=".6"}
+      ferr.textContent=en?"Sending…":"Envoi en cours…";
+      var data={access_key:FORMULAIRE,subject:subj+" – La maison de l’écureuil",from_name:name,
+        "Arrivée":fmtD(fIn.value),"Départ":fmtD(fOut.value),"Nuits":r.n,"Voyageurs":fG.value,"Nom":name,"Contact":ct,"Message":msg||"–","Langue":en?"anglais":"français"};
+      if(r.price!==null)data["Prix estimé"]=eur(r.price);
+      if(/@/.test(ct))data.email=ct;
+      fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+        .then(function(x){return x.json()}).then(function(j){if(!j||!j.success)throw new Error("fail");
+          ferr.textContent="";send.innerHTML="";recap.hidden=false;
+          recap.textContent=en?"Thank you, "+name+"! Your request has been sent. We will get back to you as soon as possible to confirm availability.":"Merci "+name+" ! Votre demande a bien été envoyée. Nous vous répondons au plus vite pour confirmer la disponibilité.";
+          document.getElementById("reqForm").reset();est.innerHTML=""})
+        .catch(function(){formOff=true;if(btn){btn.disabled=false;btn.style.opacity=""}
+          ferr.textContent=en?"The request could not be sent automatically. Please send it with one of the buttons below.":"La demande n’a pas pu être envoyée automatiquement. Envoyez-la avec l’un des boutons ci-dessous.";
+          document.getElementById("reqForm").requestSubmit()});
+      return}
     var links=[];
     if(CONTACT.email)links.push('<a class="btn" href="mailto:'+CONTACT.email.replace(/[^A-Za-z0-9@._+-]/g,"")+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)+'">'+(en?"Open in my email":"Ouvrir dans ma messagerie")+'</a>');
     var ph=(CONTACT.phone||"").replace(/[^0-9+]/g,"");if(ph.indexOf("0")===0)ph="33"+ph.slice(1);ph=ph.replace("+","");
